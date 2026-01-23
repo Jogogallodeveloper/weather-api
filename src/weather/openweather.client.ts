@@ -4,21 +4,6 @@ import { ConfigService } from '@nestjs/config';
 import { firstValueFrom } from 'rxjs';
 import { WeatherApiResponse } from './types/openweather.types';
 
-// type WeatherApiResponse = {
-//   main: {
-//     temp: number;
-//     feels_like: number;
-//     temp_max: number;
-//     temp_min: number;
-//     pressure: number;
-//     humidity: number;
-//   };
-//   wind: {
-//     speed: number;
-//     deg: number;
-//   };
-// };
-
 @Injectable()
 export class OpenWeatherClient {
   private readonly baseUrl: string;
@@ -47,7 +32,6 @@ export class OpenWeatherClient {
         params: {
           q: city,
           appid: this.apiKey,
-          limit: 60,
           units: 'metric',
         },
         timeout: 3000,
