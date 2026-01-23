@@ -1,4 +1,4 @@
-export type OpenWeatherCurrentResponse = {
+export type WeatherApiResponse = {
   main: {
     temp: number;
     feels_like: number;

@@ -2,21 +2,22 @@ import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import { HttpService } from '@nestjs/axios';
 import { ConfigService } from '@nestjs/config';
 import { firstValueFrom } from 'rxjs';
+import { WeatherApiResponse } from './types/openweather.types';
 
-type WeatherApiResponse = {
-  main: {
-    temp: number;
-    feels_like: number;
-    temp_max: number;
-    temp_min: number;
-    pressure: number;
-    humidity: number;
-  };
-  wind: {
-    speed: number;
-    deg: number;
-  };
-};
+// type WeatherApiResponse = {
+//   main: {
+//     temp: number;
+//     feels_like: number;
+//     temp_max: number;
+//     temp_min: number;
+//     pressure: number;
+//     humidity: number;
+//   };
+//   wind: {
+//     speed: number;
+//     deg: number;
+//   };
+// };
 
 @Injectable()
 export class OpenWeatherClient {

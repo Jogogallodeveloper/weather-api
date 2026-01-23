@@ -1,8 +1,8 @@
-import type { OpenWeatherCurrentResponse } from '../types/openweather.types';
+import { WeatherApiResponse } from '../types/openweather.types';
 import { WeatherResponse } from '../types/weatheresponse.types.dto';
 
 export function mapOpenWeatherToResponse(
-  data: OpenWeatherCurrentResponse,
+  data: WeatherApiResponse,
 ): WeatherResponse {
   return {
     currentTemperature: data.main.temp,
