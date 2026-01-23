@@ -1,15 +1,5 @@
 import type { OpenWeatherCurrentResponse } from '../types/openweather.types';
-
-export type WeatherResponse = {
-  currentTemperature: number;
-  feelsLikeTemperature: number;
-  maximumTemperatureToday: number;
-  minimumTemperatureToday: number;
-  pressure: number;
-  humidity: number;
-  windSpeed: number;
-  windDirection: number;
-};
+import { WeatherResponse } from '../types/weatheresponse.types.dto';
 
 export function mapOpenWeatherToResponse(
   data: OpenWeatherCurrentResponse,

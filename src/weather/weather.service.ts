@@ -1,11 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { OpenWeatherClient } from './openweather.client';
-import {
-  mapOpenWeatherToResponse,
-  WeatherResponse,
-} from './mapper/weather-mapper';
+import { mapOpenWeatherToResponse } from './mapper/weather-mapper';
+import { WeatherResponse } from './types/weatheresponse.types.dto';
 
-Injectable();
+@Injectable()
 export class WeatherService {
   constructor(private readonly openWeathercliente: OpenWeatherClient) {}
 
