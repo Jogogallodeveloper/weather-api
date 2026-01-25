@@ -8,6 +8,6 @@ export class WeatherController {
 
   @Get()
   async getWeather(@Query() query: WeatherQueryDto) {
-    return this.weatherService.getWeatherByCity(query.city);
+    return this.weatherService.getWeather(query);
   }
 }

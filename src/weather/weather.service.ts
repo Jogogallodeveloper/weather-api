@@ -1,8 +1,17 @@
 import { Injectable } from '@nestjs/common';
 import { OpenWeatherClient } from './openweather.client';
 import { mapOpenWeatherToResponse } from './mapper/weather-mapper';
+
 import type { WeatherResponse } from './types/weatheresponse.types.dto';
 import type { WeatherCacheEntry } from './types/weather-cache.type';
+import type {
+  TempUnit,
+  PressureUnit,
+  WindSpeedUnit,
+  UnitPreferences,
+} from './types/weather-units.types';
+
+import { WeatherQueryDto } from './dto/weather-query.dto';
 
 @Injectable()
 export class WeatherService {
@@ -23,8 +32,12 @@ export class WeatherService {
 
   constructor(private readonly openWeatherClient: OpenWeatherClient) {}
 
-  async getWeatherByCity(city: string): Promise<WeatherResponse> {
-    const key = this.buildCacheKey(city);
+  async getWeather(query: WeatherQueryDto): Promise<WeatherResponse> {
+    const city = query.city;
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+    const prefs = this.buildUnitPreferences(query);
+
+    const key = this.buildCacheKey(city, prefs);
     const now = Date.now();
 
     // 1) Fresh cache hit
@@ -43,7 +56,9 @@ export class WeatherService {
     const promise = (async () => {
       try {
         const data = await this.openWeatherClient.getCurrentWeatherByCity(city);
-        const mapped = mapOpenWeatherToResponse(data);
+
+        // Mapper now converts + adds units
+        const mapped = mapOpenWeatherToResponse(data, prefs);
 
         this.cache.set(key, {
           value: mapped,
@@ -68,8 +83,20 @@ export class WeatherService {
     return promise;
   }
 
-  private buildCacheKey(city: string): string {
+  private buildUnitPreferences(query: WeatherQueryDto): UnitPreferences {
+    // Apply defaults when user doesn't specify a unit
+    const tempUnit = (query.tempUnit ?? 'C') as TempUnit;
+    const pressureUnit = (query.pressureUnit ?? 'HPA') as PressureUnit;
+    const windSpeedUnit = (query.windSpeedUnit ?? 'MPS') as WindSpeedUnit;
+
+    return { tempUnit, pressureUnit, windSpeedUnit };
+  }
+
+  private buildCacheKey(city: string, prefs: UnitPreferences): string {
     // Normalize input to reduce cache fragmentation
-    return city.trim().toLowerCase();
+    const normalizedCity = city.trim().toLowerCase();
+
+    // Include unit preferences to avoid mixing cached responses
+    return `${normalizedCity}|temp=${prefs.tempUnit}|pressure=${prefs.pressureUnit}|wind=${prefs.windSpeedUnit}`;
   }
 }
